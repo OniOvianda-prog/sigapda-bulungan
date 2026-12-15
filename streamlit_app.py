@@ -48,41 +48,50 @@ def get_img_base64(filename):
 st.markdown("""
 <style>
 @import url('https://googleapis.com');
-html, body, [class*="css"] {font-family:'DM Sans',sans-serif; color:#263b2c;}
-.stApp {background:linear-gradient(135deg,#f4f5ef 0%,#edf1e7 100%); color:#263b2c;}
+html, body, [class*="css"] {font-family:'DM Sans',sans-serif; color:#2d3138;}
+.stApp {background:linear-gradient(135deg,#f3f4f6 0%,#e5e7eb 100%); color:#2d3138;}
 .block-container {padding-top:1.35rem; padding-bottom:2rem; max-width:1500px;}
-[data-testid="stSidebar"] {background:#263b2c;}
-[data-testid="stSidebar"] * {color:#f5f6ef !important;}
 
-.hero {background:linear-gradient(115deg,#263b2c,#526b43);padding:24px 30px;border-radius:20px;color:#ffffff !important;margin-bottom:20px;box-shadow:0 10px 28px #243b2b22;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+/* Sidebar Abu-abu Gelap & Aksen Oranye Muda */
+[data-testid="stSidebar"] {background:#2f343d;}
+[data-testid="stSidebar"] * {color:#f3f4f6 !important;}
+
+/* Hero Banner Abu-abu ke Oranye Muda */
+.hero {background:linear-gradient(115deg,#373d47 0%,#635b57 55%,#f69946 100%);padding:24px 30px;border-radius:20px;color:#ffffff !important;margin-bottom:20px;box-shadow:0 10px 28px rgba(47,52,61,0.16);display:flex;align-items:center;justify-content:space-between;gap:20px;}
 .hero-text h1 {font-size:30px;font-weight:800;margin:0 0 5px 0;color:#ffffff !important;}
-.hero-text p {margin:0;color:#e5eadc !important;font-size:14px;}
-.eyebrow {font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d6dfc9 !important;font-weight:700;margin-bottom:4px;}
-.hero-logos {display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.12);padding:10px 16px;border-radius:14px;}
+.hero-text p {margin:0;color:#f3f4f6 !important;font-size:14px;}
+.eyebrow {font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#fed7aa !important;font-weight:700;margin-bottom:4px;}
+.hero-logos {display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.18);padding:10px 16px;border-radius:14px;}
 .hero-logos img {height:54px;width:auto;object-fit:contain;}
 
-.metric {background:#fff;border:1px solid #e1e7d9;border-radius:16px;padding:17px 19px;box-shadow:0 5px 16px #243b2b0b;min-height:112px;}
-.metric .label {font-size:12px;color:#697466 !important;font-weight:600;}
-.metric .value {font-size:27px;font-weight:800;color:#2c4430 !important;margin-top:6px;}
-.metric .hint {font-size:11px;color:#8b9586 !important;margin-top:2px;}
-.section-title {font-size:19px;font-weight:800;color:#2c4430 !important;margin:8px 0 12px;}
+/* Kartu Metrik Abu-abu Putih dengan Garis Atas Oranye Muda */
+.metric {background:#ffffff;border:1px solid #d1d5db;border-top:4px solid #fb923c;border-radius:16px;padding:17px 19px;box-shadow:0 5px 16px rgba(47,52,61,0.06);min-height:112px;}
+.metric .label {font-size:12px;color:#6b7280 !important;font-weight:600;}
+.metric .value {font-size:27px;font-weight:800;color:#2f343d !important;margin-top:6px;}
+.metric .hint {font-size:11px;color:#9ca3af !important;margin-top:2px;}
+.section-title {font-size:19px;font-weight:800;color:#2f343d !important;margin:8px 0 12px;}
 
-div.stButton > button, div[data-testid="stFormSubmitButton"] > button {background:#526b43 !important;color:#ffffff !important;border:0;border-radius:10px;font-weight:700;padding:.55rem 1rem;}
-div.stButton > button:hover, div[data-testid="stFormSubmitButton"] > button:hover {background:#344d36 !important;color:#ffffff !important;border:0;}
+/* Tombol Oranye Muda & Form Abu-abu */
+div.stButton > button, div[data-testid="stFormSubmitButton"] > button {background:#f68b33 !important;color:#ffffff !important;border:0;border-radius:10px;font-weight:700;padding:.55rem 1rem;}
+div.stButton > button:hover, div[data-testid="stFormSubmitButton"] > button:hover {background:#e07219 !important;color:#ffffff !important;border:0;}
 div.stButton > button p, div[data-testid="stFormSubmitButton"] > button p {color:#ffffff !important;}
-div[data-testid="stForm"] {background:#ffffff !important;padding:18px;border-radius:16px;border:1px solid #d5decb;}
-div[data-testid="stForm"] label, div[data-testid="stForm"] p, .stApp label, .stApp h2, .stApp h3 {color:#263b2c !important; font-weight:600;}
+div[data-testid="stForm"] {background:#ffffff !important;padding:18px;border-radius:16px;border:1px solid #d1d5db;}
+div[data-testid="stForm"] label, div[data-testid="stForm"] p, .stApp label, .stApp h2, .stApp h3 {color:#2f343d !important; font-weight:600;}
 div[data-testid="stForm"] input, div[data-testid="stForm"] textarea, div[data-testid="stForm"] [data-baseweb="select"] > div,
-.stApp input, .stApp textarea, .stApp [data-baseweb="select"] > div {background-color:#f9faf7 !important; color:#1f2e23 !important; border-color:#cbd4c4 !important;}
+.stApp input, .stApp textarea, .stApp [data-baseweb="select"] > div {background-color:#f9fafb !important; color:#1f2937 !important; border-color:#d1d5db !important;}
 
-[data-testid="stFileUploader"] button, [data-testid="stFileUploader"] button * {color:#ffffff !important; background:#526b43 !important; -webkit-text-fill-color:#ffffff !important;}
-div[data-testid="stDownloadButton"] > button {background:#526b43 !important; color:#ffffff !important; border:0 !important;}
-div[data-testid="stDownloadButton"] > button:hover {background:#344d36 !important; color:#ffffff !important;}
+/* File Uploader & Download Button */
+[data-testid="stFileUploader"] button, [data-testid="stFileUploader"] button * {color:#ffffff !important; background:#f68b33 !important; -webkit-text-fill-color:#ffffff !important;}
+div[data-testid="stDownloadButton"] > button {background:#4b5563 !important; color:#ffffff !important; border:0 !important;}
+div[data-testid="stDownloadButton"] > button:hover {background:#374151 !important; color:#ffffff !important;}
 div[data-testid="stDownloadButton"] > button * {color:#ffffff !important; -webkit-text-fill-color:#ffffff !important;}
 
-[data-testid="stAlert"], [data-testid="stAlert"] * {color:#ffffff !important;}
-small {color:#6f7a6b !important;}
+/* Kotak Info / Alert menjadi Abu-abu Lembut dengan Aksen Oranye */
+[data-testid="stAlert"] {background-color:#e5e7eb !important; border-left:5px solid #fb923c !important; border-radius:12px !important;}
+[data-testid="stAlert"], [data-testid="stAlert"] * {color:#2f343d !important;}
+small {color:#6b7280 !important;}
 
+/* Fix Pop-up Kalender & Dropdown BaseWeb */
 div[data-baseweb="popover"],
 div[data-baseweb="popover"] *,
 div[data-baseweb="calendar"],
@@ -95,18 +104,18 @@ div[role="dialog"] * {
 div[data-baseweb="popover"] > div,
 div[data-baseweb="calendar"],
 div[role="dialog"] {
-    background-color: #262730 !important;
+    background-color: #2f343d !important;
 }
 div[data-baseweb="calendar"] [aria-disabled="true"],
 div[data-baseweb="calendar"] [aria-disabled="true"] *,
 div[data-baseweb="popover"] [aria-disabled="true"],
 div[data-baseweb="popover"] [aria-disabled="true"] * {
-    color: #9e9e9e !important;
-    -webkit-text-fill-color: #9e9e9e !important;
+    color: #9ca3af !important;
+    -webkit-text-fill-color: #9ca3af !important;
 }
 input::placeholder, textarea::placeholder {
-    color: #6f7a6b !important;
-    -webkit-text-fill-color: #6f7a6b !important;
+    color: #7c838e !important;
+    -webkit-text-fill-color: #7c838e !important;
     opacity: 1 !important;
 }
 </style>
