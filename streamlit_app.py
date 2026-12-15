@@ -85,10 +85,19 @@ div[data-testid="stForm"] input, div[data-testid="stForm"] textarea, div[data-te
 div[data-testid="stDownloadButton"] > button {background:#4b5563 !important; color:#ffffff !important; border:0 !important;}
 div[data-testid="stDownloadButton"] > button:hover {background:#374151 !important; color:#ffffff !important;}
 div[data-testid="stDownloadButton"] > button * {color:#ffffff !important; -webkit-text-fill-color:#ffffff !important;}
-
 /* Kotak Info / Alert menjadi Abu-abu Lembut dengan Aksen Oranye */
-[data-testid="stAlert"] {background-color:#e5e7eb !important; border-left:5px solid #fb923c !important; border-radius:12px !important;}
-[data-testid="stAlert"], [data-testid="stAlert"] * {color:#2f343d !important;}
+[data-testid="stAlert"],
+[data-testid="stAlert"] > div,
+div[role="alert"] {
+    background-color: #e5e7eb !important;
+    border-left: 5px solid #fb923c !important;
+    border-radius: 12px !important;
+}
+[data-testid="stAlert"] *,
+div[role="alert"] * {
+    color: #1f2937 !important;
+    -webkit-text-fill-color: #1f2937 !important;
+}
 small {color:#6b7280 !important;}
 
 /* Fix Pop-up Kalender & Dropdown BaseWeb */
