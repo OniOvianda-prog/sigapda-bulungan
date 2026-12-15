@@ -17,14 +17,12 @@ APP_DIR = Path(__file__).parent
 UPLOAD_DIR = APP_DIR / "dokumentasi_sigapda"
 UPLOAD_DIR.mkdir(exist_ok=True)
 
-
 def find_logo(candidates):
     for name in candidates:
         p = APP_DIR / name
         if p.exists():
             return p.name
     return ""
-
 
 LOGO_BULUNGAN = find_logo(["logo_bulungan.png.png", "logo_bulungan.png", "bulungan.png"])
 LOGO_SATPOLPP = find_logo(["logo_satpolpp.png.png", "logo_satpolpp.png", "satpolpp.png"])
@@ -35,7 +33,6 @@ st.set_page_config(
     layout="wide"
 )
 
-
 def get_img_base64(filename):
     if not filename:
         return ""
@@ -44,7 +41,6 @@ def get_img_base64(filename):
         return base64.b64encode(path.read_bytes()).decode()
     return ""
 
-
 st.markdown("""
 <style>
 @import url('https://googleapis.com');
@@ -52,11 +48,10 @@ html, body, [class*="css"] {font-family:'DM Sans',sans-serif; color:#2d3138;}
 .stApp {background:linear-gradient(135deg,#f3f4f6 0%,#e5e7eb 100%); color:#2d3138;}
 .block-container {padding-top:1.35rem; padding-bottom:2rem; max-width:1500px;}
 
-/* Sidebar Abu-abu Gelap & Aksen Oranye Muda */
 [data-testid="stSidebar"] {background:#2f343d;}
 [data-testid="stSidebar"] * {color:#f3f4f6 !important;}
+[data-testid="stSidebar"] input {background-color:#3b424d !important; color:#ffffff !important; border-color:#525b69 !important;}
 
-/* Hero Banner Abu-abu ke Oranye Muda */
 .hero {background:linear-gradient(115deg,#373d47 0%,#635b57 55%,#f69946 100%);padding:24px 30px;border-radius:20px;color:#ffffff !important;margin-bottom:20px;box-shadow:0 10px 28px rgba(47,52,61,0.16);display:flex;align-items:center;justify-content:space-between;gap:20px;}
 .hero-text h1 {font-size:30px;font-weight:800;margin:0 0 5px 0;color:#ffffff !important;}
 .hero-text p {margin:0;color:#f3f4f6 !important;font-size:14px;}
@@ -64,14 +59,12 @@ html, body, [class*="css"] {font-family:'DM Sans',sans-serif; color:#2d3138;}
 .hero-logos {display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.18);padding:10px 16px;border-radius:14px;}
 .hero-logos img {height:54px;width:auto;object-fit:contain;}
 
-/* Kartu Metrik Abu-abu Putih dengan Garis Atas Oranye Muda */
 .metric {background:#ffffff;border:1px solid #d1d5db;border-top:4px solid #fb923c;border-radius:16px;padding:17px 19px;box-shadow:0 5px 16px rgba(47,52,61,0.06);min-height:112px;}
 .metric .label {font-size:12px;color:#6b7280 !important;font-weight:600;}
 .metric .value {font-size:27px;font-weight:800;color:#2f343d !important;margin-top:6px;}
 .metric .hint {font-size:11px;color:#9ca3af !important;margin-top:2px;}
 .section-title {font-size:19px;font-weight:800;color:#2f343d !important;margin:8px 0 12px;}
 
-/* Tombol Oranye Muda & Form Abu-abu */
 div.stButton > button, div[data-testid="stFormSubmitButton"] > button {background:#f68b33 !important;color:#ffffff !important;border:0;border-radius:10px;font-weight:700;padding:.55rem 1rem;}
 div.stButton > button:hover, div[data-testid="stFormSubmitButton"] > button:hover {background:#e07219 !important;color:#ffffff !important;border:0;}
 div.stButton > button p, div[data-testid="stFormSubmitButton"] > button p {color:#ffffff !important;}
@@ -80,12 +73,11 @@ div[data-testid="stForm"] label, div[data-testid="stForm"] p, .stApp label, .stA
 div[data-testid="stForm"] input, div[data-testid="stForm"] textarea, div[data-testid="stForm"] [data-baseweb="select"] > div,
 .stApp input, .stApp textarea, .stApp [data-baseweb="select"] > div {background-color:#f9fafb !important; color:#1f2937 !important; border-color:#d1d5db !important;}
 
-/* File Uploader & Download Button */
 [data-testid="stFileUploader"] button, [data-testid="stFileUploader"] button * {color:#ffffff !important; background:#f68b33 !important; -webkit-text-fill-color:#ffffff !important;}
 div[data-testid="stDownloadButton"] > button {background:#4b5563 !important; color:#ffffff !important; border:0 !important;}
 div[data-testid="stDownloadButton"] > button:hover {background:#374151 !important; color:#ffffff !important;}
 div[data-testid="stDownloadButton"] > button * {color:#ffffff !important; -webkit-text-fill-color:#ffffff !important;}
-/* Kotak Info / Alert menjadi Abu-abu Lembut dengan Aksen Oranye */
+
 [data-testid="stAlert"],
 [data-testid="stAlert"] > div,
 div[role="alert"] {
@@ -100,7 +92,6 @@ div[role="alert"] * {
 }
 small {color:#6b7280 !important;}
 
-/* Fix Pop-up Kalender & Dropdown BaseWeb */
 div[data-baseweb="popover"],
 div[data-baseweb="popover"] *,
 div[data-baseweb="calendar"],
@@ -130,6 +121,7 @@ input::placeholder, textarea::placeholder {
 </style>
 """, unsafe_allow_html=True)
 
+
 conn = st.connection("gsheets", type=GSheetsConnection)
 
 COLS_KEGIATAN = [
@@ -143,7 +135,9 @@ COLS_REGULASI = [
 COLS_PELANGGAR = [
     "no", "jenis_identitas", "nama", "nik_nib", "kontak", "alamat", "keterangan", "created_at"
 ]
-
+COLS_USERS = [
+    "no", "username", "password", "nama_lengkap", "role"
+]
 
 def load_sheet(worksheet_name, default_cols):
     try:
@@ -160,7 +154,6 @@ def load_sheet(worksheet_name, default_cols):
     except Exception:
         return pd.DataFrame(columns=default_cols)
 
-
 def save_sheet(worksheet_name, df):
     df_clean = df.reset_index(drop=True).copy()
     if not df_clean.empty:
@@ -168,10 +161,17 @@ def save_sheet(worksheet_name, df):
     conn.update(worksheet=worksheet_name, data=df_clean)
     st.cache_data.clear()
 
-
 df_kegiatan = load_sheet("kegiatan", COLS_KEGIATAN)
 df_regulasi = load_sheet("regulasi", COLS_REGULASI)
 df_pelanggar = load_sheet("pelanggar", COLS_PELANGGAR)
+df_users = load_sheet("users", COLS_USERS)
+
+if "auth_role" not in st.session_state:
+    st.session_state["auth_role"] = "public"
+if "auth_name" not in st.session_state:
+    st.session_state["auth_name"] = "Tamu (Lihat Saja)"
+
+ADMIN_PASS = st.secrets.get("admin_password", "Perda2026!")
 
 b64_bulungan = get_img_base64(LOGO_BULUNGAN)
 b64_satpol = get_img_base64(LOGO_SATPOLPP)
@@ -189,20 +189,67 @@ with st.sidebar:
     st.caption("SATPOL PP KABUPATEN BULUNGAN\nSistem Informasi Penegakan Peraturan Daerah")
     st.divider()
 
-    menu = st.radio(
-        "Menu Utama",
-        [
+    if st.session_state["auth_role"] == "admin":
+        daftar_menu = [
             "▦ Dashboard",
             "⚖ Data Kegiatan",
             "§ Data Perda / Perkada",
             "♙ Data Pelanggar",
             "▤ Rekap & Laporan",
-            "⤓ Cadangan Data"
-        ],
-        label_visibility="collapsed"
-    )
+            "⤓ Cadangan Data",
+            "⚙ Kelola Akun User"
+        ]
+    elif st.session_state["auth_role"] == "user":
+        daftar_menu = [
+            "▦ Dashboard",
+            "⚖ Data Kegiatan",
+            "§ Data Perda / Perkada",
+            "♙ Data Pelanggar",
+            "▤ Rekap & Laporan"
+        ]
+    else:
+        daftar_menu = [
+            "▦ Dashboard",
+            "▤ Rekap & Laporan"
+        ]
+
+    menu = st.radio("Menu Utama", daftar_menu, label_visibility="collapsed")
     st.divider()
-    st.caption("Versi 2.0 • Database Google Sheets")
+
+    if st.session_state["auth_role"] == "public":
+        st.markdown("**🔐 Login Petugas / Admin**")
+        in_user = st.text_input("Username", placeholder="admin atau username user", key="login_u")
+        in_pass = st.text_input("Password", type="password", placeholder="Masukkan password", key="login_p")
+        if st.button("Masuk"):
+            u_clean = in_user.strip().lower()
+            if u_clean == "admin" and in_pass == ADMIN_PASS:
+                st.session_state["auth_role"] = "admin"
+                st.session_state["auth_name"] = "Administrator Utama"
+                st.rerun()
+            else:
+                cocok = df_users[
+                    (df_users["username"].astype(str).str.strip().str.lower() == u_clean) &
+                    (df_users["password"].astype(str) == in_pass)
+                ]
+                if not cocok.empty:
+                    baris_u = cocok.iloc[0]
+                    role_val = str(baris_u["role"]).lower()
+                    st.session_state["auth_role"] = role_val if role_val in ["admin", "user"] else "user"
+                    st.session_state["auth_name"] = str(baris_u["nama_lengkap"]) or str(baris_u["username"])
+                    st.rerun()
+                else:
+                    st.error("Username atau password salah.")
+    else:
+        st.markdown(f"**👤 {st.session_state['auth_name']}**")
+        st.caption(f"Hak Akses: {st.session_state['auth_role'].upper()}")
+        if st.button("Keluar (Logout)"):
+            st.session_state["auth_role"] = "public"
+            st.session_state["auth_name"] = "Tamu (Lihat Saja)"
+            st.rerun()
+
+    st.divider()
+    st.caption("Versi 2.1 • Database Google Sheets")
+
 
 logos_banner = ""
 if b64_bulungan or b64_satpol:
@@ -224,7 +271,6 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
-
 def generate_pdf_rekap(df_export, periode_text):
     buffer = io.BytesIO()
     doc = SimpleDocTemplate(buffer, pagesize=landscape(A4), rightMargin=25, leftMargin=25, topMargin=25, bottomMargin=25)
@@ -232,10 +278,10 @@ def generate_pdf_rekap(df_export, periode_text):
     styles = getSampleStyleSheet()
 
     title_style = ParagraphStyle(
-        'CustomTitle', parent=styles['Heading1'], fontSize=14, alignment=TA_CENTER, spaceAfter=4, textColor=colors.HexColor("#263b2c")
+        'CustomTitle', parent=styles['Heading1'], fontSize=14, alignment=TA_CENTER, spaceAfter=4, textColor=colors.HexColor("#2f343d")
     )
     sub_style = ParagraphStyle(
-        'CustomSub', parent=styles['Normal'], fontSize=10, alignment=TA_CENTER, spaceAfter=14, textColor=colors.HexColor("#526b43")
+        'CustomSub', parent=styles['Normal'], fontSize=10, alignment=TA_CENTER, spaceAfter=14, textColor=colors.HexColor("#f68b33")
     )
     cell_style = ParagraphStyle('Cell', parent=styles['Normal'], fontSize=8, leading=10)
 
@@ -260,24 +306,23 @@ def generate_pdf_rekap(df_export, periode_text):
     col_widths = [25, 62, 75, 62, 105, 130, 185, 32, 70]
     t = Table(table_data, colWidths=col_widths, repeatRows=1)
     t.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor("#263b2c")),
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor("#373d47")),
         ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
         ('ALIGN', (0, 0), (-1, 0), 'CENTER'),
         ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
         ('FONTSIZE', (0, 0), (-1, 0), 8),
         ('BOTTOMPADDING', (0, 0), (-1, 0), 7),
         ('TOPPADDING', (0, 0), (-1, 0), 7),
-        ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor("#cbd4c4")),
+        ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor("#d1d5db")),
         ('VALIGN', (0, 0), (-1, -1), 'TOP'),
         ('ALIGN', (0, 1), (1, -1), 'CENTER'),
         ('ALIGN', (7, 1), (7, -1), 'CENTER'),
-        ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor("#f4f5ef")])
+        ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor("#f3f4f6")])
     ]))
     elements.append(t)
     doc.build(elements)
     buffer.seek(0)
     return buffer
-
 
 if menu == "▦ Dashboard":
     st.markdown('<div class="section-title">Ringkasan Penegakan Perda & Perkada</div>', unsafe_allow_html=True)
@@ -310,7 +355,7 @@ if menu == "▦ Dashboard":
             chart = alt.Chart(komposisi_df).mark_bar(cornerRadiusTopLeft=8, cornerRadiusTopRight=8).encode(
                 x=alt.X("Jenis:N", title="Jenis Kegiatan", axis=alt.Axis(labelAngle=0)),
                 y=alt.Y("Jumlah:Q", title="Jumlah Kegiatan"),
-                color=alt.Color("Jenis:N", scale=alt.Scale(domain=["Yustisi", "Non-Yustisi"], range=["#263b2c", "#6c8c58"]), legend=None),
+                color=alt.Color("Jenis:N", scale=alt.Scale(domain=["Yustisi", "Non-Yustisi"], range=["#373d47", "#fb923c"]), legend=None),
                 tooltip=["Jenis", "Jumlah"]
             ).properties(height=280)
             st.altair_chart(chart, use_container_width=True)
@@ -353,7 +398,7 @@ elif menu == "⚖ Data Kegiatan":
             c_bawah1, c_bawah2 = st.columns(2)
             with c_bawah1:
                 tindakan_keg = st.text_input("Bentuk Tindakan / Hasil", placeholder="Contoh: Teguran tertulis, penyitaan barang bukti, BAP")
-                petugas_keg = st.text_input("Petugas Pelaksana", placeholder="Contoh: Regu II Patroli / PPNS Satpol PP")
+                petugas_keg = st.text_input("Petugas Pelaksana", value=st.session_state["auth_name"])
             with c_bawah2:
                 foto_file = st.file_uploader("Dokumentasi Foto", type=["jpg", "jpeg", "png"])
                 ket_keg = st.text_input("Keterangan Tambahan", placeholder="Catatan lapangan (opsional)")
@@ -427,14 +472,17 @@ elif menu == "⚖ Data Kegiatan":
         with col_exp:
             csv_data = df_view.to_csv(index=False).encode("utf-8")
             st.download_button("📥 Ekspor Excel (CSV)", data=csv_data, file_name=f"sigapda_kegiatan_{date.today()}.csv", mime="text/csv")
-        with col_del:
-            with st.popover("🗑️ Hapus Data Kegiatan"):
-                no_hapus = st.selectbox("Pilih Nomor Urut (No) Kegiatan untuk dihapus", df_view["no"].tolist())
-                if st.button("Konfirmasi Hapus Kegiatan"):
-                    df_kegiatan = df_kegiatan[df_kegiatan["no"] != no_hapus].reset_index(drop=True)
-                    save_sheet("kegiatan", df_kegiatan)
-                    st.success("Data kegiatan berhasil dihapus dan nomor diurutkan ulang.")
-                    st.rerun()
+        if st.session_state["auth_role"] == "admin":
+            with col_del:
+                with st.popover("🗑️ Hapus Data Kegiatan"):
+                    no_hapus = st.selectbox("Pilih Nomor Urut (No) Kegiatan untuk dihapus", df_view["no"].tolist())
+                    if st.button("Konfirmasi Hapus Kegiatan"):
+                        df_kegiatan = df_kegiatan[df_kegiatan["no"] != no_hapus].reset_index(drop=True)
+                        save_sheet("kegiatan", df_kegiatan)
+                        st.success("Data kegiatan berhasil dihapus dan nomor diurutkan ulang.")
+                        st.rerun()
+
+
 elif menu == "§ Data Perda / Perkada":
     st.markdown('<div class="section-title">Kelola Daftar Regulasi (Dasar Hukum)</div>', unsafe_allow_html=True)
 
@@ -473,13 +521,14 @@ elif menu == "§ Data Perda / Perkada":
         st.info("Belum ada data Perda / Perkada.")
     else:
         st.dataframe(df_regulasi[["no", "jenis_regulasi", "nomor_tahun", "tentang", "status", "keterangan"]], use_container_width=True, hide_index=True)
-        with st.popover("🗑️ Hapus Regulasi"):
-            no_reg_del = st.selectbox("Pilih Nomor Urut (No) Regulasi", df_regulasi["no"].tolist())
-            if st.button("Konfirmasi Hapus Regulasi"):
-                df_regulasi = df_regulasi[df_regulasi["no"] != no_reg_del].reset_index(drop=True)
-                save_sheet("regulasi", df_regulasi)
-                st.success("Regulasi dihapus dan nomor diurutkan ulang.")
-                st.rerun()
+        if st.session_state["auth_role"] == "admin":
+            with st.popover("🗑️ Hapus Regulasi"):
+                no_reg_del = st.selectbox("Pilih Nomor Urut (No) Regulasi", df_regulasi["no"].tolist())
+                if st.button("Konfirmasi Hapus Regulasi"):
+                    df_regulasi = df_regulasi[df_regulasi["no"] != no_reg_del].reset_index(drop=True)
+                    save_sheet("regulasi", df_regulasi)
+                    st.success("Regulasi dihapus dan nomor diurutkan ulang.")
+                    st.rerun()
 
 elif menu == "♙ Data Pelanggar":
     st.markdown('<div class="section-title">Register Identitas Pelanggar</div>', unsafe_allow_html=True)
@@ -520,13 +569,14 @@ elif menu == "♙ Data Pelanggar":
         st.info("Belum ada data pelanggar.")
     else:
         st.dataframe(df_pelanggar[["no", "jenis_identitas", "nama", "nik_nib", "kontak", "alamat", "keterangan"]], use_container_width=True, hide_index=True)
-        with st.popover("🗑️ Hapus Data Pelanggar"):
-            no_pel_del = st.selectbox("Pilih Nomor Urut (No) Pelanggar", df_pelanggar["no"].tolist())
-            if st.button("Konfirmasi Hapus Pelanggar"):
-                df_pelanggar = df_pelanggar[df_pelanggar["no"] != no_pel_del].reset_index(drop=True)
-                save_sheet("pelanggar", df_pelanggar)
-                st.success("Data pelanggar dihapus dan nomor diurutkan ulang.")
-                st.rerun()
+        if st.session_state["auth_role"] == "admin":
+            with st.popover("🗑️ Hapus Data Pelanggar"):
+                no_pel_del = st.selectbox("Pilih Nomor Urut (No) Pelanggar", df_pelanggar["no"].tolist())
+                if st.button("Konfirmasi Hapus Pelanggar"):
+                    df_pelanggar = df_pelanggar[df_pelanggar["no"] != no_pel_del].reset_index(drop=True)
+                    save_sheet("pelanggar", df_pelanggar)
+                    st.success("Data pelanggar dihapus dan nomor diurutkan ulang.")
+                    st.rerun()
 
 elif menu == "▤ Rekap & Laporan":
     st.markdown('<div class="section-title">Rekapitulasi & Cetak Laporan Resmi</div>', unsafe_allow_html=True)
@@ -571,7 +621,7 @@ elif menu == "▤ Rekap & Laporan":
                     mime="text/csv"
                 )
 
-elif menu == "⤓ Cadangan Data":
+elif menu == "⤓ Cadangan Data" and st.session_state["auth_role"] == "admin":
     st.markdown('<div class="section-title">Ekspor & Pulihkan Cadangan Data (JSON)</div>', unsafe_allow_html=True)
 
     col_bk1, col_bk2 = st.columns(2)
@@ -616,3 +666,48 @@ elif menu == "⤓ Cadangan Data":
                     st.rerun()
                 except Exception as e:
                     st.error(f"Gagal membaca file cadangan: {e}")
+
+elif menu == "⚙ Kelola Akun User" and st.session_state["auth_role"] == "admin":
+    st.markdown('<div class="section-title">Manajemen Akun Pengguna (Petugas & Admin)</div>', unsafe_allow_html=True)
+
+    with st.form("form_user", clear_on_submit=True):
+        u1, u2, u3, u4 = st.columns(4)
+        with u1:
+            in_uname = st.text_input("Username *", placeholder="Contoh: regu1")
+        with u2:
+            in_upass = st.text_input("Password *", placeholder="Password login")
+        with u3:
+            in_unama = st.text_input("Nama Lengkap / Regu *", placeholder="Contoh: Regu I Penegakan")
+        with u4:
+            in_urole = st.selectbox("Peran (Role)", ["user", "admin"])
+
+        if st.form_submit_button("Tambah Akun Pengguna"):
+            if not in_uname.strip() or not in_upass.strip() or not in_unama.strip():
+                st.error("Semua kolom akun wajib diisi.")
+            elif in_uname.strip().lower() == "admin":
+                st.error("Username 'admin' sudah digunakan sebagai akun utama sistem.")
+            else:
+                new_u = pd.DataFrame([{
+                    "no": len(df_users) + 1,
+                    "username": in_uname.strip(),
+                    "password": in_upass.strip(),
+                    "nama_lengkap": in_unama.strip(),
+                    "role": in_urole
+                }])
+                df_users = pd.concat([df_users, new_u], ignore_index=True)
+                save_sheet("users", df_users)
+                st.success(f"Akun '{in_uname.strip()}' berhasil ditambahkan!")
+                st.rerun()
+
+    st.markdown('<div class="section-title">Daftar Akun Pengguna Terdaftar</div>', unsafe_allow_html=True)
+    if df_users.empty:
+        st.info("Belum ada akun user petugas tambahan. Saat ini hanya tersedia akun utama 'admin'.")
+    else:
+        st.dataframe(df_users[["no", "username", "nama_lengkap", "role"]], use_container_width=True, hide_index=True)
+        with st.popover("🗑️ Hapus Akun Pengguna"):
+            no_u_del = st.selectbox("Pilih Nomor Urut (No) Akun", df_users["no"].tolist())
+            if st.button("Konfirmasi Hapus Akun"):
+                df_users = df_users[df_users["no"] != no_u_del].reset_index(drop=True)
+                save_sheet("users", df_users)
+                st.success("Akun pengguna berhasil dihapus.")
+                st.rerun()
